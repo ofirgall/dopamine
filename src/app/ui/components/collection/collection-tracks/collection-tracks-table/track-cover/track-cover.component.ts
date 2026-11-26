@@ -6,12 +6,12 @@ import { TrackModel } from '../../../../../../services/track/track-model';
 
 @Component({
     selector: 'app-track-cover',
-    host: { style: 'display: block; width: 40px; height: 40px' },
+    host: { style: 'display: block' },
     template: '<img *ngIf="this.coverPath" class="tracks-table-cover" [src]="this.coverPath" decoding="async" />',
     encapsulation: ViewEncapsulation.None,
 })
 export class TrackCoverComponent implements OnChanges {
-    private static readonly thumbnailSize: number = 96;
+    private static readonly thumbnailSize: number = 192;
     private static readonly fileCoverCache: Map<string, string> = new Map<string, string>();
 
     public constructor(private metadataService: MetadataService) {}

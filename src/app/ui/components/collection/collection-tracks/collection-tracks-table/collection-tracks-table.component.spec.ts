@@ -96,6 +96,7 @@ describe('CollectionTracksTableComponent', () => {
             searchServiceMock.object,
             albumArtworkRepositoryMock.object,
             applicationPathsMock.object,
+            settingsMock,
         );
 
         return component;

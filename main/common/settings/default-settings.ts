@@ -109,6 +109,7 @@ export const DEFAULT_SETTINGS = {
     useCompactYearView: false,
     albumCoverSize: 130,
     playlistCoverSize: 130,
+    songCoverSize: 40,
     useCompactTrackListView: false,
     useCompactTotalDuration: false,
     showAlbumArtOnDockIcon: true,

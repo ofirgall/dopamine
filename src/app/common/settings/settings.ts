@@ -1062,6 +1062,15 @@ export class Settings implements SettingsBase {
         this.set('albumCoverSize', v);
     }
 
+    // songCoverSize
+    public get songCoverSize(): number {
+        return this.get<number>('songCoverSize');
+    }
+
+    public set songCoverSize(v: number) {
+        this.set('songCoverSize', v);
+    }
+
     // playlistCoverSize
     public get playlistCoverSize(): number {
         return this.get<number>('playlistCoverSize');

@@ -8,10 +8,18 @@ import { ConnectedPosition } from '@angular/cdk/overlay';
     styleUrls: ['./cover-size-control.component.scss'],
 })
 export class CoverSizeControlComponent {
-    public readonly minimumSize: number = 80;
-    public readonly maximumSize: number = 240;
-    public readonly sizeStep: number = 10;
-    public readonly popupPositions: ConnectedPosition[] = [{ originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 8 }];
+    @Input()
+    public minimumSize: number = 80;
+
+    @Input()
+    public maximumSize: number = 240;
+
+    @Input()
+    public sizeStep: number = 10;
+
+    public readonly popupPositions: ConnectedPosition[] = [
+        { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 8 },
+    ];
     public isPopupOpen: boolean = false;
 
     @Input()

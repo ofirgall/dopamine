@@ -28,6 +28,7 @@ import { SearchServiceBase } from '../../../../../services/search/search.service
 import { AlbumArtworkRepositoryBase } from '../../../../../data/repositories/album-artwork-repository.base';
 import { ApplicationPaths } from '../../../../../common/application/application-paths';
 import { TrackCoverComponent } from './track-cover/track-cover.component';
+import { SettingsBase } from '../../../../../common/settings/settings.base';
 
 @Component({
     selector: 'app-collection-tracks-table',
@@ -63,6 +64,7 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
         searchService: SearchServiceBase,
         private albumArtworkRepository: AlbumArtworkRepositoryBase,
         private applicationPaths: ApplicationPaths,
+        private settings: SettingsBase,
     ) {
         super(
             playbackService,
@@ -81,6 +83,16 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
 
     public orderedTracks: TrackModel[] = [];
     public coverPaths: Map<string, string> = new Map<string, string>();
+    public coverSize: number = 40;
+
+    public get rowHeight(): number {
+        return this.tracksColumnsVisibility.showCover ? this.coverSize + 8 : 28;
+    }
+
+    public setCoverSize(size: number): void {
+        this.coverSize = size;
+        this.settings.songCoverSize = size;
+    }
     public tracksColumnsVisibility: TracksColumnsVisibility = new TracksColumnsVisibility();
     public tracksColumnsOrder: TracksColumnsOrder = new TracksColumnsOrder(
         TracksColumnsOrderColumn.trackTitle,
@@ -179,6 +191,7 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
         );
 
         this.tracksColumnsVisibility = this.tracksColumnsService.getTracksColumnsVisibility();
+        this.coverSize = this.settings.songCoverSize || 40;
         this.tracksColumnsOrder = this.tracksColumnsService.getTracksColumnsOrder();
     }
 
