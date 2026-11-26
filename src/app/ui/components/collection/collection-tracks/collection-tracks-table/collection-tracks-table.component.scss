@@ -15,8 +15,20 @@
     height: 28px;
 }
 
+.tracks-table-row-with-cover {
+    height: 48px;
+}
+
 .tracks-table-row:hover {
     background: var(--theme-hovered-item-background);
+}
+
+.tracks-table-cover {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
 }
 
 .tracks-table-header {

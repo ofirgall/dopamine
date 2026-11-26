@@ -10,6 +10,7 @@ import { SettingsBase } from '../../common/settings/settings.base';
 @Injectable()
 export class TracksColumnsService implements TracksColumnsServiceBase {
     private trackTitleSettingsString: string = 'trackTitle';
+    private coverSettingsString: string = 'cover';
     private ratingSettingsString: string = 'rating';
     private artistsSettingsString: string = 'artists';
     private albumSettingsString: string = 'album';
@@ -42,6 +43,9 @@ export class TracksColumnsService implements TracksColumnsServiceBase {
         if (tracksPageVisibleColumns.length > 0) {
             for (const tracksPageVisibleColumn of tracksPageVisibleColumns) {
                 switch (tracksPageVisibleColumn) {
+                    case this.coverSettingsString:
+                        tracksColumnsVisibility.showCover = true;
+                        break;
                     case this.ratingSettingsString:
                         tracksColumnsVisibility.showRating = true;
                         break;
@@ -84,6 +88,10 @@ export class TracksColumnsService implements TracksColumnsServiceBase {
 
     public setTracksColumnsVisibility(tracksColumnsVisibility: TracksColumnsVisibility): void {
         const tracksPageVisibleColumns: string[] = [];
+
+        if (tracksColumnsVisibility.showCover) {
+            tracksPageVisibleColumns.push(this.coverSettingsString);
+        }
 
         if (tracksColumnsVisibility.showRating) {
             tracksPageVisibleColumns.push(this.ratingSettingsString);

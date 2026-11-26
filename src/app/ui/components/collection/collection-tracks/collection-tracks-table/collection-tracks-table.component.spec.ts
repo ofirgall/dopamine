@@ -27,6 +27,8 @@ import { MetadataService } from '../../../../../services/metadata/metadata.servi
 import { TrackServiceBase } from '../../../../../services/track/track.service.base';
 import { ScrollPositionService } from '../../../../../services/scroll-position/scroll-position.service';
 import { SearchServiceBase } from '../../../../../services/search/search.service.base';
+import { AlbumArtworkRepositoryBase } from '../../../../../data/repositories/album-artwork-repository.base';
+import { ApplicationPaths } from '../../../../../common/application/application-paths';
 
 describe('CollectionTracksTableComponent', () => {
     let playbackServiceMock: IMock<PlaybackService>;
@@ -48,6 +50,8 @@ describe('CollectionTracksTableComponent', () => {
     let settingsMock: any;
     let scrollPositionServiceMock: IMock<ScrollPositionService>;
     let searchServiceMock: IMock<SearchServiceBase>;
+    let albumArtworkRepositoryMock: IMock<AlbumArtworkRepositoryBase>;
+    let applicationPathsMock: IMock<ApplicationPaths>;
 
     let playbackStartedMock: Subject<PlaybackStarted>;
     let playbackStartedMock$: Observable<PlaybackStarted>;
@@ -90,6 +94,8 @@ describe('CollectionTracksTableComponent', () => {
             loggerMock.object,
             scrollPositionServiceMock.object,
             searchServiceMock.object,
+            albumArtworkRepositoryMock.object,
+            applicationPathsMock.object,
         );
 
         return component;
@@ -115,6 +121,8 @@ describe('CollectionTracksTableComponent', () => {
         settingsMock = new SettingsMock();
         scrollPositionServiceMock = Mock.ofType<ScrollPositionService>();
         searchServiceMock = Mock.ofType<SearchServiceBase>();
+        albumArtworkRepositoryMock = Mock.ofType<AlbumArtworkRepositoryBase>();
+        applicationPathsMock = Mock.ofType<ApplicationPaths>();
         searchServiceMock.setup((x) => x.delayedSearchTextChanged$).returns(() => new Subject<string>().asObservable());
 
         playbackStartedMock = new Subject();

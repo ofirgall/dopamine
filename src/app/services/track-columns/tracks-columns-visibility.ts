@@ -1,4 +1,5 @@
 export class TracksColumnsVisibility {
+    public showCover: boolean;
     public showRating: boolean;
     public showArtists: boolean;
     public showAlbum: boolean;

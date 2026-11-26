@@ -92,6 +92,7 @@ import { PlaylistsPersister } from './ui/components/collection/collection-playli
 import { PlaylistsTracksPersister } from './ui/components/collection/collection-playlists/playlists-tracks-persister';
 import { CollectionTracksTableHeaderComponent } from './ui/components/collection/collection-tracks/collection-tracks-table/collection-tracks-table-header/collection-tracks-table-header.component';
 import { CollectionTracksTableComponent } from './ui/components/collection/collection-tracks/collection-tracks-table/collection-tracks-table.component';
+import { TrackCoverComponent } from './ui/components/collection/collection-tracks/collection-tracks-table/track-cover/track-cover.component';
 import { CollectionTracksComponent } from './ui/components/collection/collection-tracks/collection-tracks.component';
 import { CollectionComponent } from './ui/components/collection/collection.component';
 import { ItemSpaceCalculator } from './ui/components/collection/item-space-calculator';
@@ -461,6 +462,7 @@ export function settingsInitializerFactory(settings: SettingsBase) {
         SemanticZoomComponent,
         SemanticZoomButtonComponent,
         CollectionTracksTableComponent,
+        TrackCoverComponent,
         CollectionTracksTableHeaderComponent,
         NowPlayingShowcaseComponent,
         NowPlayingArtistInfoComponent,

@@ -1,6 +1,7 @@
 <app-dialog-header icon="las la-columns" title="{{ 'columns' | translate }}"></app-dialog-header>
 <mat-dialog-content
     ><div class="d-flex flex-column">
+        <app-toggle-switch [(isChecked)]="this.tracksColumnsVisibility.showCover">{{ 'cover' | translate }}</app-toggle-switch>
         <app-toggle-switch [(isChecked)]="this.tracksColumnsVisibility.showRating">{{ 'rating' | translate }}</app-toggle-switch>
         <app-toggle-switch [(isChecked)]="this.tracksColumnsVisibility.showArtists">{{ 'artists' | translate }}</app-toggle-switch>
         <app-toggle-switch [(isChecked)]="this.tracksColumnsVisibility.showAlbum">{{ 'album' | translate }}</app-toggle-switch>

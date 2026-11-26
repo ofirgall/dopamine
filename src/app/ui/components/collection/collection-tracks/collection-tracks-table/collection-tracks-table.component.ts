@@ -25,6 +25,9 @@ import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { TrackServiceBase } from '../../../../../services/track/track.service.base';
 import { ScrollPositionService } from '../../../../../services/scroll-position/scroll-position.service';
 import { SearchServiceBase } from '../../../../../services/search/search.service.base';
+import { AlbumArtworkRepositoryBase } from '../../../../../data/repositories/album-artwork-repository.base';
+import { ApplicationPaths } from '../../../../../common/application/application-paths';
+import { TrackCoverComponent } from './track-cover/track-cover.component';
 
 @Component({
     selector: 'app-collection-tracks-table',
@@ -58,6 +61,8 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
         logger: Logger,
         scrollPositionService: ScrollPositionService,
         searchService: SearchServiceBase,
+        private albumArtworkRepository: AlbumArtworkRepositoryBase,
+        private applicationPaths: ApplicationPaths,
     ) {
         super(
             playbackService,
@@ -75,6 +80,7 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
     }
 
     public orderedTracks: TrackModel[] = [];
+    public coverPaths: Map<string, string> = new Map<string, string>();
     public tracksColumnsVisibility: TracksColumnsVisibility = new TracksColumnsVisibility();
     public tracksColumnsOrder: TracksColumnsOrder = new TracksColumnsOrder(
         TracksColumnsOrderColumn.trackTitle,
@@ -184,6 +190,7 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
     public set tracks(v: TrackModels) {
         this._tracks = v;
         this.selectionWatcher.initialize(this.tracks.tracks, false);
+        this.updateCoverPaths();
         this.orderTracks();
     }
 
@@ -210,6 +217,23 @@ export class CollectionTracksTableComponent extends TrackBrowserBase implements 
         }
 
         setTimeout(() => this.viewPort.scrollToIndex(Math.max(playingTrackIndex - 1, 0), 'smooth'));
+    }
+
+    private updateCoverPaths(): void {
+        const coverPaths: Map<string, string> = new Map<string, string>();
+
+        try {
+            for (const albumArtwork of this.albumArtworkRepository.getAllAlbumArtwork() ?? []) {
+                if (albumArtwork.artworkId && albumArtwork.albumKey) {
+                    coverPaths.set(albumArtwork.albumKey, 'file:///' + this.applicationPaths.coverArtFullPath(albumArtwork.artworkId));
+                }
+            }
+        } catch (e: unknown) {
+            this.logger.error(e, 'Could not get album artwork', 'CollectionTracksTableComponent', 'updateCoverPaths');
+        }
+
+        this.coverPaths = coverPaths;
+        TrackCoverComponent.clearCache();
     }
 
     private orderTracks(): void {

@@ -28,6 +28,7 @@
     <div class="mt-3 scrollbar-gutter-stable-y">
         <table class="tracks-table">
             <tr class="tracks-table-header">
+                <td *ngIf="this.tracksColumnsVisibility.showCover" class="w-56px"></td>
                 <td class="pointer" (click)="this.orderByTrackTitle()">
                     <app-collection-tracks-table-header
                         [text]="'title' | translate"
@@ -118,16 +119,23 @@
         </table>
     </div>
 
-    <cdk-virtual-scroll-viewport class="flex-grow scrollbar-gutter-stable-y mt-2" itemSize="28">
+    <cdk-virtual-scroll-viewport
+        class="flex-grow scrollbar-gutter-stable-y mt-2"
+        [itemSize]="this.tracksColumnsVisibility.showCover ? 48 : 28"
+    >
         <table class="tracks-table">
             <tr
                 *cdkVirtualFor="let track of this.orderedTracks"
                 class="tracks-table-row"
+                [class.tracks-table-row-with-cover]="this.tracksColumnsVisibility.showCover"
                 [ngClass]="{ 'selected-item-background-important': track.isSelected }"
                 (mousedown)="setSelectedTracks($event, track)"
                 (dblclick)="playbackService.enqueueAndPlayTracksStartingFromGivenTrackAsync(this.orderedTracks, track)"
                 (contextmenu)="onTrackContextMenu($event, track)"
             >
+                <td *ngIf="this.tracksColumnsVisibility.showCover" class="w-56px">
+                    <app-track-cover [track]="track" [albumCoverPath]="this.coverPaths.get(track.albumKey)"></app-track-cover>
+                </td>
                 <td>
                     <div class="ellipsis" [ngClass]="{ 'accent-color': track.isPlaying }">
                         {{ track.title }}

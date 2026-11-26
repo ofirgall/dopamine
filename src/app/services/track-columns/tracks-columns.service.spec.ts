@@ -45,13 +45,14 @@ describe('TracksColumnsService', () => {
         it('should get tracks columns visibility from settings', () => {
             // Arrange
             service = createService();
-            settingsStub.tracksPageVisibleColumns = 'rating;artists;duration;trackNumber';
+            settingsStub.tracksPageVisibleColumns = 'cover;rating;artists;duration;trackNumber';
 
             // Act
             const tracksColumnsVisibility: TracksColumnsVisibility = service.getTracksColumnsVisibility();
 
             // Assert
             expect(tracksColumnsVisibility).toBeDefined();
+            expect(tracksColumnsVisibility.showCover).toBeTruthy();
             expect(tracksColumnsVisibility.showRating).toBeTruthy();
             expect(tracksColumnsVisibility.showArtists).toBeTruthy();
             expect(tracksColumnsVisibility.showAlbum).toBeFalsy();
@@ -72,6 +73,7 @@ describe('TracksColumnsService', () => {
             service = createService();
             settingsStub.tracksPageVisibleColumns = 'rating;artists;duration;trackNumber';
             const tracksColumnsVisibility: TracksColumnsVisibility = new TracksColumnsVisibility();
+            tracksColumnsVisibility.showCover = true;
             tracksColumnsVisibility.showRating = true;
             tracksColumnsVisibility.showArtists = true;
             tracksColumnsVisibility.showAlbum = false;
@@ -89,7 +91,7 @@ describe('TracksColumnsService', () => {
 
             // Assert
             expect(settingsStub.tracksPageVisibleColumns).toEqual(
-                'rating;artists;genres;duration;trackNumber;year;skipCount;dateLastPlayed;dateAdded',
+                'cover;rating;artists;genres;duration;trackNumber;year;skipCount;dateLastPlayed;dateAdded',
             );
         });
 
